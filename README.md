@@ -1,0 +1,1 @@
+# synk-assets
