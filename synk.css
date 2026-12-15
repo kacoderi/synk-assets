@@ -73,3 +73,64 @@
   color:#17181C !important;
 }
 .switcheroo__squircle:hover .switcheroo__popper{ opacity:1; visibility:visible; }
+/* ===== Fenêtres Monomer (Switcheroo) ===== */
+.monomer-overlay{
+  position:fixed; inset:0;
+  background:rgba(5,6,10,.72);
+  backdrop-filter:blur(4px);
+  z-index:9998;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .25s;
+}
+.monomer-overlay.monomer-open{
+  opacity:1; visibility:visible; pointer-events:auto;
+}
+
+.monomer-modal{
+  position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+  width:calc(100vw - 32px);
+  padding:28px 30px;
+  background:#171A22;
+  color:#EEEAE2;
+  border:1px solid rgba(183,166,232,.45);
+  border-radius:14px;
+  box-shadow:0 26px 60px rgba(0,0,0,.6);
+  font-family:'Bricolage Grotesque',sans-serif;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .25s;
+}
+.monomer-modal.monomer-open{
+  opacity:1; visibility:visible; pointer-events:auto;
+}
+
+/* contenu de la fenêtre (formulaire de connexion) */
+.monomer-modal h1,.monomer-modal h2,.monomer-modal h3,.monomer-modal h4{
+  margin:0 0 16px; font-weight:800; letter-spacing:-.02em; color:#EEEAE2;
+}
+.monomer-modal label{
+  display:block; margin:12px 0 6px;
+  font:500 11px/1 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase;
+  color:#A39F98;
+}
+.monomer-modal input[type="text"],
+.monomer-modal input[type="password"],
+.monomer-modal input[type="email"]{
+  width:100%; padding:11px 14px;
+  background:#0E1014; color:#EEEAE2;
+  border:1px solid rgba(238,234,226,.22); border-radius:8px;
+  font:14px 'Bricolage Grotesque',sans-serif;
+}
+.monomer-modal input:focus{ outline:0; border-color:#B7A6E8; }
+.monomer-modal button,
+.monomer-modal input[type="submit"]{
+  margin-top:18px; padding:12px 26px;
+  background:#B7A6E8; color:#111318;
+  border:0; border-radius:999px;
+  font:600 14px 'Bricolage Grotesque',sans-serif;
+  cursor:pointer;
+}
+.monomer-modal button:hover,
+.monomer-modal input[type="submit"]:hover{ filter:brightness(1.1); }
+.monomer-modal a{ color:#B7A6E8; }
