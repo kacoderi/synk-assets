@@ -50,8 +50,11 @@
 #switcheroo img{
   width:38px; height:38px; border-radius:50%; object-fit:cover;
 }
-#switcheroo a:hover,
-#switcheroo button:hover{ background:#B7A6E8; color:#111318 !important; }
+#switcheroo > a:hover,
+#switcheroo > button:hover,
+#switcheroo > li:hover,
+#switcheroo > div > a:hover,
+#switcheroo > ul > li > a:hover{ background:#B7A6E8; color:#111318 !important; }
 
 /* Flèches haut / bas, même gabarit */
 .sidebar .sk-nav{
