@@ -267,3 +267,49 @@ body:has(#form_confirm) :has(#form_confirm){background:transparent!important;box
 #form_confirm .button2{background:transparent!important;color:#EEEAE2!important;border:1.5px solid rgba(238,234,226,.45)!important;border-radius:999px!important;
   padding:14px 30px!important;font:500 15px 'Bricolage Grotesque',sans-serif!important;box-shadow:none!important;cursor:pointer}
 #form_confirm .button2:hover{border-color:#B7A6E8!important}
+/* ===== SYNK · Connexion ===== */
+html:has(form[name=form_login]),body:has(form[name=form_login]){background:#0E1014!important}
+body:has(form[name=form_login]) :has(form[name=form_login]){background:transparent!important;box-shadow:none!important}
+
+/* la carte = le formulaire */
+form[name=form_login],form[role=tabpanel]{display:block;max-width:520px;margin:20px auto 40px;padding:0;background:#171A22;color:#EEEAE2;
+  border:1px solid rgba(238,234,226,.12);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);font-family:'Bricolage Grotesque',sans-serif}
+form[role=tabpanel]::before{content:"Carte SYNK · 서울 · Embarquement";display:block;padding:14px 28px;background:#B7A6E8;color:#111318;
+  font:500 12px/1.4 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+form[role=tabpanel] fieldset{margin:0;padding:30px 34px 36px;border:0;background:none}
+
+/* champs : libellé au-dessus */
+form[role=tabpanel] dl{display:block;margin:0 0 22px;padding:0}
+form[role=tabpanel] dt{float:none;width:auto;margin:0 0 8px;padding:0;text-align:left}
+form[role=tabpanel] dt label{font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#B7A6E8}
+form[role=tabpanel] dd{margin:0 0 8px;padding:0;float:none;width:auto}
+form[role=tabpanel] input.inputbox{width:100%!important;max-width:none!important;box-sizing:border-box;padding:14px 48px 14px 18px;background:#0E1014!important;color:#EEEAE2!important;
+  border:1px solid rgba(238,234,226,.22)!important;border-radius:12px!important;font:400 15px 'Bricolage Grotesque',sans-serif;box-shadow:none!important;outline:0;transition:.2s}
+form[role=tabpanel] input.inputbox:focus{border-color:#B7A6E8!important;box-shadow:0 0 0 4px rgba(183,166,232,.18)!important}
+
+/* œil du mot de passe */
+form[role=tabpanel] .password-container{position:relative;width:100%}
+form[role=tabpanel] .show_hide_pwd{position:absolute;right:18px;top:50%;transform:translateY(-50%);margin:0;cursor:pointer;filter:invert(.7)}
+
+/* lien « récupérer » */
+form[role=tabpanel] dd a{font-size:13px;color:#A39F98;text-decoration:underline}
+form[role=tabpanel] dd a:hover{color:#B7A6E8}
+
+/* connexion automatique */
+form[role=tabpanel] #autologin{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0 12px 0 0;border-radius:7px;border:2px solid #B7A6E8;background:#0E1014;
+  cursor:pointer;display:inline-grid;place-content:center;vertical-align:middle;transition:.2s}
+form[role=tabpanel] #autologin:checked{background:#B7A6E8}
+form[role=tabpanel] #autologin:checked::after{content:"";width:6px;height:11px;border:solid #111318;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+form[role=tabpanel] label[for=autologin]{display:flex;align-items:center;font-size:15px;color:#CFCBC2;cursor:pointer}
+
+/* bouton */
+form[role=tabpanel] .button1{width:100%;margin-top:6px;background:#B7A6E8!important;color:#111318!important;border:0!important;border-radius:999px!important;
+  padding:16px 36px!important;font:600 16px 'Bricolage Grotesque',sans-serif!important;box-shadow:none!important;cursor:pointer;transition:.2s}
+form[role=tabpanel] .button1:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+/* onglets (si les attributs standard sont bien là) */
+[role=tablist]{display:flex;justify-content:center;gap:10px;max-width:520px;margin:40px auto 0;padding:0;border:0!important}
+[role=tab]{padding:10px 20px!important;border:1px solid rgba(238,234,226,.25)!important;border-radius:999px!important;color:#EEEAE2!important;background:transparent!important;
+  font:500 12px 'DM Mono',monospace!important;letter-spacing:.1em;text-transform:uppercase;box-shadow:none!important;cursor:pointer}
+[role=tab][aria-selected=true]{background:#B7A6E8!important;border-color:#B7A6E8!important;color:#111318!important}
+[role=tab] *{color:inherit!important}
