@@ -313,3 +313,17 @@ form[role=tabpanel] .button1:hover{transform:translateY(-2px);filter:brightness(
   font:500 12px 'DM Mono',monospace!important;letter-spacing:.1em;text-transform:uppercase;box-shadow:none!important;cursor:pointer}
 [role=tab][aria-selected=true]{background:#B7A6E8!important;border-color:#B7A6E8!important;color:#111318!important}
 [role=tab] *{color:inherit!important}
+/* champs et bouton : pleine largeur de la carte */
+form[role=tabpanel] dd,
+form[role=tabpanel] .password-container,
+form[role=tabpanel] .password-container .password-container{width:100%!important;max-width:none!important;display:block;box-sizing:border-box}
+form[role=tabpanel] input.inputbox,
+form[role=tabpanel] input.autowidth{width:100%!important;max-width:none!important}
+form[role=tabpanel] .button1{display:block!important;width:100%!important;box-sizing:border-box}
+
+/* moins de vide sous le bouton */
+form[role=tabpanel] fieldset{padding-bottom:30px}
+form[role=tabpanel] dl:last-of-type{margin-bottom:0}
+
+/* onglets centrés au-dessus de la carte */
+[role=tablist]{float:none!important;width:520px!important;max-width:100%!important;box-sizing:border-box;margin:40px auto 24px!important;padding:0!important;justify-content:center!important}
