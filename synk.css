@@ -327,3 +327,29 @@ form[role=tabpanel] dl:last-of-type{margin-bottom:0}
 
 /* onglets centrés au-dessus de la carte */
 [role=tablist]{float:none!important;width:520px!important;max-width:100%!important;box-sizing:border-box;margin:40px auto 24px!important;padding:0!important;justify-content:center!important}
+
+/* ===== SYNK · Connexion : titre et bloc « S'enregistrer » ===== */
+
+/* l'ancien titre « Connexion » + son trait bleu disparaissent */
+body:has(form[name=form_login]) .h3{display:none}
+
+/* le bloc d'inscription = un billet */
+body:has(form[name=form_login]) .panel:has(a[href="/register"]){background:transparent!important;border:0;box-shadow:none;padding:0;margin:0 auto 80px;max-width:520px}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .inner{background:transparent!important;padding:0;margin:0}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .corners-top,
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .corners-bottom{display:none}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .content{padding:28px 34px 30px;background:#171A22;color:#CFCBC2;
+  border:1.5px dashed rgba(238,234,226,.28);border-radius:18px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;line-height:1.6}
+
+/* titre du billet */
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .h3{display:block;margin:0 0 10px;padding:0;border:0;background:none;
+  color:#EEEAE2;font:800 34px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .h3::before{content:"Pas encore à bord ?";display:block;margin-bottom:8px;
+  font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#E8664F}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) p{margin:0 0 18px}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) hr{display:none}
+
+/* bouton */
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2{display:block;text-align:center;padding:15px 30px;background:transparent!important;
+  color:#B7A6E8!important;border:1.5px solid #B7A6E8!important;border-radius:999px!important;font:600 16px 'Bricolage Grotesque',sans-serif;text-decoration:none;box-shadow:none!important;transition:.2s}
+body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2:hover{background:#B7A6E8!important;color:#111318!important}
