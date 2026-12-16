@@ -214,3 +214,16 @@
   padding:14px 30px!important;font:500 15px 'Bricolage Grotesque',sans-serif!important;box-shadow:none!important;cursor:pointer}
 #ucp .button2:hover{border-color:#B7A6E8!important}
 #ucp .submit-buttons center{display:flex;gap:14px;justify-content:center}
+/* fond : tout ce qui contient le formulaire devient transparent */
+html:has(#ucp),body:has(#ucp){background:#0E1014!important}
+body:has(#ucp) :has(#ucp){background:transparent!important;box-shadow:none!important}
+
+/* textes trop pâles sur le fond sombre */
+#ucp .panel>p{color:#A39F98!important}
+#ucp label{color:#CFCBC2}
+#ucp dt label{color:#B7A6E8}
+
+/* cases à cocher façon SYNK */
+#ucp input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #B7A6E8;background:#0E1014;cursor:pointer;display:inline-grid;place-content:center;transition:.2s}
+#ucp input[type=checkbox]:checked{background:#B7A6E8}
+#ucp input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #111318;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
