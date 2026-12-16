@@ -227,3 +227,43 @@ body:has(#ucp) :has(#ucp){background:transparent!important;box-shadow:none!impor
 #ucp input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #B7A6E8;background:#0E1014;cursor:pointer;display:inline-grid;place-content:center;transition:.2s}
 #ucp input[type=checkbox]:checked{background:#B7A6E8}
 #ucp input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #111318;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* ===== SYNK · Enregistrement, étape 2 (#form_confirm) ===== */
+html:has(#form_confirm),body:has(#form_confirm){background:#0E1014!important}
+body:has(#form_confirm) :has(#form_confirm){background:transparent!important;box-shadow:none!important}
+#form_confirm .corners-top,#form_confirm .corners-bottom{display:none}
+#form_confirm .panel,#form_confirm .inner{background:transparent!important;border:0;padding:0;margin:0;box-shadow:none}
+
+#form_confirm .content{max-width:780px;margin:56px auto 90px;padding:0 20px;font-family:'Bricolage Grotesque',sans-serif;color:#EEEAE2}
+#form_confirm .page-title{margin:0;padding:14px 28px;background:#B7A6E8;color:#111318!important;border:0;border-radius:18px 18px 0 0;
+  font:500 12px/1.4 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+#form_confirm .page-title::before{content:"SYNK · 서울 · ";opacity:.65}
+#form_confirm .page-title::after{content:" · Étape 2";opacity:.65}
+
+#form_confirm fieldset{margin:0;padding:30px 34px 36px;background:#171A22;border:1px solid rgba(238,234,226,.12);border-top:0;
+  border-radius:0 0 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#form_confirm dl{display:block;margin:0 0 22px;padding:0}
+#form_confirm dt{float:none;width:auto;margin:0 0 8px;padding:0;text-align:left}
+#form_confirm dt label{font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#B7A6E8}
+#form_confirm .obligatory{color:#E8664F}
+#form_confirm dd{margin:0;padding:0;width:auto;float:none}
+
+/* champ + œil */
+#form_confirm .password-container{position:relative;width:100%}
+#form_confirm input.inputbox{width:100%!important;max-width:none!important;box-sizing:border-box;padding:14px 48px 14px 18px;background:#0E1014!important;color:#EEEAE2!important;
+  border:1px solid rgba(238,234,226,.22)!important;border-radius:12px!important;font:400 15px 'Bricolage Grotesque',sans-serif;box-shadow:none!important;outline:0;transition:.2s}
+#form_confirm input.inputbox:focus{border-color:#B7A6E8!important;box-shadow:0 0 0 4px rgba(183,166,232,.18)!important}
+#form_confirm .show_hide_pwd{position:absolute;right:18px;top:50%;transform:translateY(-50%);margin:0;cursor:pointer;filter:invert(.7)}
+
+/* captcha Cloudflare */
+#form_confirm .cf-turnstile{margin:6px 0 28px;min-height:65px}
+
+/* boutons */
+#form_confirm dl:last-of-type{margin:0}
+#form_confirm dl:last-of-type dt{display:none}
+#form_confirm dl:last-of-type dd{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#form_confirm .button1{background:#B7A6E8!important;color:#111318!important;border:0!important;border-radius:999px!important;padding:15px 36px!important;
+  font:600 16px 'Bricolage Grotesque',sans-serif!important;box-shadow:none!important;cursor:pointer;transition:.2s}
+#form_confirm .button1:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#form_confirm .button2{background:transparent!important;color:#EEEAE2!important;border:1.5px solid rgba(238,234,226,.45)!important;border-radius:999px!important;
+  padding:14px 30px!important;font:500 15px 'Bricolage Grotesque',sans-serif!important;box-shadow:none!important;cursor:pointer}
+#form_confirm .button2:hover{border-color:#B7A6E8!important}
