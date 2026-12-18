@@ -413,3 +413,58 @@ body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2:hover{b
  .sk-line{flex-wrap:wrap;row-gap:20px}
  .sk-stop{flex:0 0 25%}
 }
+/* ===== SYNK : effet cadre arrondi + verre léger =====
+   À coller TOUT À LA FIN de ton CSS (après le CSS du panneau). */
+
+/* Le cadre : coins arrondis, liseré lavande, halo doux */
+.sk-panel{
+  border-radius:30px;overflow:hidden;
+  border:1px solid rgba(183,166,232,.28);
+  background:
+    radial-gradient(900px 320px at 100% 0%,rgba(183,166,232,.14),transparent 70%),
+    radial-gradient(700px 300px at 0% 100%,rgba(95,199,184,.07),transparent 70%),
+    #0E1014;
+  box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Colonne photo : arrondie, un peu de profondeur */
+.sk-top{padding:14px;gap:14px}
+.sk-photo{border-radius:22px;border:1px solid rgba(255,255,255,.08)}
+
+/* Contexte : texte bien lisible */
+.sk-panel .sk-ctx h2{color:#EDE7DA}
+.sk-ctx{padding:22px 18px}
+
+/* Actus : carte de verre */
+.sk-news{
+  border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.sk-item{border-top-color:rgba(255,255,255,.14)}
+
+/* Tags : pilules */
+.sk-tags span{border:0;border-radius:999px;background:rgba(183,166,232,.16);color:var(--lav);padding:5px 12px}
+
+/* Bouton : liseré doux */
+.sk-btn{box-shadow:0 8px 24px rgba(183,166,232,.28)}
+
+/* Rangée du milieu : séparateur fin au lieu de la barre épaisse */
+.sk-mid{
+  border-top:1px solid rgba(255,255,255,.1);
+  margin:0 14px;
+}
+.sk-mid>div{padding:20px 14px}
+.sk-strip{border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.sk-strip img{border-radius:6px}
+.sk-line{background:linear-gradient(90deg,transparent,var(--lav) 8%,var(--lav) 92%,transparent) 0 8px/100% 4px no-repeat}
+
+/* Barre du bas : bandeau arrondi en verre */
+.sk-bar{
+  margin:0 14px 14px;border-radius:22px;
+  background:linear-gradient(90deg,rgba(183,166,232,.18),rgba(255,255,255,.04) 45%,rgba(95,199,184,.14));
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.sk-sites a{border-radius:12px;border-color:rgba(255,255,255,.2)}
