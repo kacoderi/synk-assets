@@ -468,3 +468,29 @@ body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2:hover{b
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .sk-sites a{border-radius:12px;border-color:rgba(255,255,255,.2)}
+
+/* ===== BARRE DE NAVIGATION ===== */
+.sb-top{background:rgba(7,8,11,.88);border-bottom:1px solid rgba(238,234,226,.12);position:relative;z-index:50}
+.sb-head{max-width:1240px;margin:0 auto;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.sb-logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:#EEEAE2}
+.sb-dot{width:40px;height:40px;border-radius:50%;background:#B7A6E8;color:#111318;display:flex;align-items:center;justify-content:center;font-weight:800}
+.sb-name{font-weight:800;font-size:30px;letter-spacing:.04em}
+.sb-nav{display:flex;gap:6px}
+.sb-nav a,.sb-cx{display:inline-flex;align-items:center;gap:9px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A39F98;padding:9px 16px;border-radius:8px;position:relative;text-decoration:none}
+.sb-nav a:hover,.sb-nav a.on,.sb-cx:hover{color:#EEEAE2}
+.sb-nav a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;border-radius:2px;background:#B7A6E8}
+.sb-nav a.on i{color:#B7A6E8}
+.sb-acc{display:flex;align-items:center;gap:14px}
+.sb-btn{display:inline-flex;align-items:center;gap:9px;background:#B7A6E8;color:#111318;font-weight:600;font-size:13px;padding:11px 22px;border-radius:999px;text-decoration:none}
+.sb-btn:hover{background:#cbbdf0}
+/* menu « Ma carte SYNK » */
+.sb-card{position:relative}
+.sb-menu{display:none;position:absolute;right:0;top:100%;padding-top:10px;min-width:190px;z-index:60}
+.sb-card:hover .sb-menu,.sb-card:focus-within .sb-menu{display:flex;flex-direction:column}
+.sb-menu a{background:#171A22;border:1px solid rgba(238,234,226,.14);color:#EEEAE2;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;text-decoration:none}
+.sb-menu a:first-child{border-radius:12px 12px 0 0}
+.sb-menu a:last-child{border-radius:0 0 12px 12px}
+.sb-menu a:hover{color:#B7A6E8}
+/* laisse la place au bouton Notifications (fixé en haut à droite) sur écrans moyens */
+.sb-gap{display:none}
+@media (max-width:1560px){.sb-gap{display:block;width:130px}}
