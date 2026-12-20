@@ -798,3 +798,65 @@ html body #main-content form[name="jumpbox"]{
   margin-top:10px;
 }
 html body #main-content form[name="jumpbox"] select{min-width:220px}
+
+/* ---- MENU DES DOSSIERS : version finale ---- */
+
+/* on cache les images ET les liens qui ne contiennent que l'image */
+html body #main-content ul#privmsgs-menu > li > a:has(img),
+html body #main-content ul#privmsgs-menu img{
+  display:none !important;
+}
+
+/* chaque onglet */
+html body #main-content ul#privmsgs-menu > li{
+  display:block !important;
+  background:#171A22 !important;
+  border:1px solid rgba(238,234,226,.18) !important;
+  border-radius:999px !important;
+  padding:0 !important;
+  line-height:1 !important;
+  font-family:'DM Mono',monospace !important;
+  font-size:12px !important;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#EEEAE2 !important;
+  white-space:nowrap;
+}
+
+/* le lien texte */
+html body #main-content ul#privmsgs-menu > li > a:not(:has(img)){
+  display:block !important;
+  padding:13px 22px !important;
+  color:#EEEAE2 !important;
+  text-decoration:none !important;
+  background:none !important;
+  border:0 !important;
+}
+html body #main-content ul#privmsgs-menu > li:hover{
+  border-color:#B7A6E8 !important;
+}
+html body #main-content ul#privmsgs-menu > li:hover > a:not(:has(img)){
+  color:#B7A6E8 !important;
+}
+
+/* dossier actif = celui sans lien */
+html body #main-content ul#privmsgs-menu > li:not(:has(a)){
+  padding:13px 22px !important;
+  background:#B7A6E8 !important;
+  border-color:#B7A6E8 !important;
+  color:#111318 !important;
+  font-weight:500;
+}
+
+/* « Sauter vers » : le texte du select était invisible */
+html body #main-content form[name="jumpbox"] select{
+  color:#EEEAE2 !important;
+  background:#171A22 !important;
+  border:1px solid rgba(238,234,226,.18) !important;
+  border-radius:999px !important;
+  padding:10px 18px !important;
+  font-family:'DM Mono',monospace;font-size:12px;
+}
+html body #main-content form[name="jumpbox"] select option{
+  background:#171A22;color:#EEEAE2;
+}
