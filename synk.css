@@ -1364,11 +1364,11 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 .topic_page .links_bar .specials_links:hover,
 .topic_page .links_bar .right a:hover{color:var(--tp-acc)}
 
-/* ---------- LE MESSAGE : un ticket en deux colonnes ---------- */
+/* ---------- LE MESSAGE : bandeau profil / date + actions / texte ---------- */
 .topic_page .post{
   display:grid;
-  grid-template-columns:270px 1fr;
-  grid-template-areas:"profile details" "profile message";
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"profile" "details" "message";
   background:var(--tp-card);
   border:1px solid var(--tp-line);
   border-radius:16px;
@@ -1440,105 +1440,97 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
   font-size:13px;color:var(--tp-muted);line-height:1.5;
 }
 
-/* ---------- LA CARTE SYNK DU POSTEUR ---------- */
+/* ---------- LE PROFIL : un bandeau compact ---------- */
 .topic_page .post_profile{
   grid-area:profile;
-  display:flex;flex-direction:column;
-  background:var(--tp-paper);color:#17181C;
-  float:none;width:auto;margin:0;padding:0;border:0;
-  position:relative;
+  display:grid;
+  grid-template-columns:64px minmax(150px,auto) minmax(0,1fr) auto;
+  grid-template-areas:
+    "avatar pseudo info contact"
+    "avatar rank   info contact";
+  column-gap:18px;row-gap:2px;align-items:center;
+  padding:16px 26px;margin:0;border:0;float:none;width:auto;
+  background:rgba(238,234,226,.03);
+  border-bottom:1px solid var(--tp-line);
+  color:#EEEAE2;position:relative;
 }
-.topic_page .post_profile::before{
-  content:"Carte SYNK";
-  display:block;padding:11px 18px;margin-bottom:6px;
-  background:var(--tp-acc);color:#111318;
-  font-family:'DM Mono',monospace;font-size:11px;
-  letter-spacing:.14em;text-transform:uppercase;
-}
-.topic_page .post_profile > *{margin-left:20px;margin-right:20px}
+.topic_page .post_profile::before,
+.topic_page .post_profile::after{content:none;display:none}
 
+/* pseudo + rang */
 .topic_page .post_pseudo{
-  display:block;margin-top:16px;margin-bottom:2px;
-  font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em;
-  text-align:left;
+  grid-area:pseudo;align-self:end;
+  display:block;margin:0;text-align:left;
+  font-size:20px;line-height:1.1;font-weight:800;letter-spacing:-.02em;
 }
-.topic_page .post_pseudo a{color:#17181C}
+.topic_page .post_pseudo a{color:#EEEAE2}
 .topic_page .post_rank{
-  display:block;
+  grid-area:rank;align-self:start;
+  display:block;margin:0;text-align:left;
   font-family:'DM Mono',monospace;font-size:10px;
-  letter-spacing:.1em;text-transform:uppercase;color:#6a665e;
-  text-align:left;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--tp-muted);
 }
 
-/* avatar façon photo scotchée */
+/* avatar : petit carré arrondi */
 .topic_page .post_avatar{
-  position:relative;margin-top:22px;margin-bottom:6px;
-  text-align:center;
+  grid-area:avatar;align-self:center;
+  width:64px;height:64px;margin:0;padding:0;float:none;
 }
-.topic_page .post_avatar::before{
-  content:"";position:absolute;top:-10px;left:50%;
-  width:70px;height:20px;margin-left:-35px;z-index:2;
-  background:rgba(183,166,232,.7);transform:rotate(-3deg);
-}
+.topic_page .post_avatar::before{content:none;display:none}
 .topic_page .post_avatar img{
-  display:block;width:100%;height:auto;max-height:340px;
-  object-fit:cover;border-radius:6px;
-  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  display:block;width:64px;height:64px;max-width:none;max-height:none;
+  object-fit:cover;border-radius:12px;box-shadow:none;
+  border:1px solid rgba(238,234,226,.18);
 }
 
-/* statut : à quai / hors ligne */
+/* statut : simple pastille sur le coin de l'avatar (vert = à quai) */
 .topic_page .presence{
+  grid-area:avatar;justify-self:start;align-self:center;
   position:static;inset:auto;transform:none;float:none;
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  margin-top:16px;padding:4px 10px;
-  border:1px dashed #b9b2a2;border-radius:4px;
-  font-family:'DM Mono',monospace;font-size:10px;
-  letter-spacing:.12em;text-transform:uppercase;color:#6a665e;
-  font-size:10px;background:none;width:auto;height:auto;
+  width:14px;height:14px;margin:50px 0 0 50px;padding:0;
+  border-radius:50%;border:2px solid var(--tp-card);
+  background:#6a665e;font-size:0;overflow:hidden;
+  box-shadow:none;
 }
-.topic_page .presence::before{
-  content:"";position:static;inset:auto;transform:none;
-  display:block;width:9px;height:9px;border-radius:50%;
-  background:#9a958a;box-shadow:none;
-}
-.topic_page .presence::after{content:"Hors ligne";position:static;inset:auto;background:none;border:0;width:auto;height:auto}
-.topic_page .presence.online{color:#17803f}
-.topic_page .presence.online::before{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.25)}
-.topic_page .presence.online::after{content:"À quai"}
+.topic_page .presence::before,
+.topic_page .presence::after{content:none;display:none}
+.topic_page .presence.online{background:#2fbf71}
 
-/* champs de profil façon ticket de caisse */
-.topic_page .post_userinfo{margin-top:18px;font-size:13px}
+/* champs de profil : petites pastilles sur une ligne */
+.topic_page .post_userinfo{
+  grid-area:info;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:0;padding:0;font-size:12px;
+}
 .topic_page .user_field{
-  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-  padding:7px 0;border-bottom:2px dotted #b9b2a2;
+  display:inline-flex;align-items:baseline;gap:8px;
+  margin:0;padding:5px 12px;
+  border:1px dashed rgba(238,234,226,.28);border-radius:999px;
+  background:none;
 }
 .topic_page .field_label{
   font-family:'DM Mono',monospace;font-size:10px;
-  letter-spacing:.08em;text-transform:uppercase;color:#6a665e;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--tp-muted);
 }
-.topic_page .field_content{font-weight:600;text-align:right;color:#17181C}
-.topic_page .field_content a{color:#17181C;text-decoration:underline}
+.topic_page .field_content{font-weight:600;font-size:12px;text-align:left;color:#EEEAE2}
+.topic_page .field_content a{color:var(--tp-acc);text-decoration:none}
 .topic_page .field_separator{display:none}
-.topic_page #list_awards{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.topic_page #list_awards{display:flex;flex-wrap:wrap;gap:4px;margin:0}
 
-/* contact (MP, site…) */
+/* contact (MP, site...) */
 .topic_page .post_contact{
-  display:flex;flex-wrap:wrap;gap:6px;
-  margin-top:18px;padding-bottom:6px;
+  grid-area:contact;justify-self:end;
+  display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;
 }
 .topic_page .post_contact a{
   display:inline-flex;align-items:center;justify-content:center;
-  min-width:34px;height:34px;padding:0 6px;border-radius:8px;background:#17181C;
+  min-width:32px;height:32px;padding:0 12px;
+  border:1px dashed rgba(238,234,226,.3);border-radius:999px;background:none;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--tp-muted);
 }
-.topic_page .post_contact img{height:20px;width:auto;display:block}
-
-/* code-barres en bas de la carte */
-.topic_page .post_profile::after{
-  content:"";display:block;flex:none;
-  height:26px;margin:auto 20px 20px;
-  background:repeating-linear-gradient(90deg,#17181C 0 2px,transparent 2px 5px,#17181C 5px 6px,transparent 6px 10px);
-  min-height:26px;
-}
+.topic_page .post_contact a:hover{color:var(--tp-acc);border-color:var(--tp-acc)}
+.topic_page .post_contact img{height:16px;width:auto;display:block}
 
 /* ---------- réponse rapide ---------- */
 .topic_page .quickreply{
