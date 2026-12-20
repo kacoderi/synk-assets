@@ -1293,3 +1293,282 @@ html body #main-content .message_from a:hover span{
 html body #main-content:has(.message_profil) #privmsgs-menu{
   margin-top:0 !important;
 }
+/* =========================================================
+   SYNK · PAGE D'UN SUJET (viewtopic_body)
+   À coller À LA FIN de ta feuille CSS (ou de ta page GitHub)
+   ========================================================= */
+
+.topic_page{
+  --tp-card:#171A22;
+  --tp-paper:#EDE7DA;
+  --tp-muted:#A39F98;
+  --tp-acc:#B7A6E8;
+  --tp-line:rgba(238,234,226,.12);
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 40px 70px 104px;   /* 104px à gauche = place pour la barre latérale flottante */
+  color:#EEEAE2;
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+.topic_page *{box-sizing:border-box}
+.topic_page a{color:inherit;text-decoration:none}
+
+/* on neutralise les boîtes génériques du thème dans cette page */
+.topic_page .container{
+  background:transparent;border:0;box-shadow:none;
+  padding:0;margin:0;max-width:none;width:auto;
+}
+
+/* ---------- fil d'Ariane ---------- */
+.topic_page .navigation_links{
+  padding:30px 0 6px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--tp-muted);
+}
+.topic_page .navigation_links a{color:var(--tp-muted)}
+.topic_page .navigation_links a:hover{color:var(--tp-acc)}
+
+/* ---------- titre ---------- */
+.topic_page .topic_kicker{
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--tp-acc);
+  margin-top:14px;
+}
+.topic_page .page-title{
+  margin:8px 0 14px;padding:0;
+  font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em;
+  color:#EEEAE2;background:none;border:0;
+}
+.topic_page .topic_posters{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.08em;color:var(--tp-muted);margin-bottom:26px;
+}
+
+/* ---------- barres de boutons ---------- */
+.topic_page .links_bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:18px 0;padding:0;background:none;border:0;
+}
+.topic_page .links_bar .pagination{margin-left:auto;float:none;color:var(--tp-muted);font-size:13px}
+.topic_page .links_bar .buttons{
+  display:inline-block;padding:11px 22px;border-radius:999px;
+  background:var(--tp-acc);color:#111318;
+  font-weight:600;font-size:14px;border:0;
+}
+.topic_page .links_bar .buttons:hover{filter:brightness(1.08)}
+.topic_page .links_bar .specials_links,
+.topic_page .links_bar .right a{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--tp-muted);
+}
+.topic_page .links_bar .specials_links:hover,
+.topic_page .links_bar .right a:hover{color:var(--tp-acc)}
+
+/* ---------- LE MESSAGE : un ticket en deux colonnes ---------- */
+.topic_page .post{
+  display:grid;
+  grid-template-columns:270px 1fr;
+  grid-template-areas:"profile details" "profile message";
+  background:var(--tp-card);
+  border:1px solid var(--tp-line);
+  border-radius:16px;
+  overflow:hidden;
+  margin:0 0 24px;
+  padding:0;
+  width:auto;float:none;
+}
+
+/* bandeau du haut */
+.topic_page .post_details{
+  grid-area:details;
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  padding:14px 26px;margin:0;
+  border-bottom:1px dashed rgba(238,234,226,.2);
+  background:none;float:none;width:auto;
+}
+.topic_page .post_date{
+  margin-right:auto;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--tp-muted);
+}
+.topic_page .post_date a{color:#EEEAE2;font-weight:500;margin-right:10px}
+.topic_page .post_date a:hover{color:var(--tp-acc)}
+
+/* actions : pilules discrètes (on supprime les astérisques et icônes du thème) */
+.topic_page .profile-icons{
+  display:flex;gap:6px;margin:0;padding:0;list-style:none;float:none;
+}
+.topic_page .profile-icons li{
+  margin:0;padding:0;background:none;list-style:none;float:none;width:auto;height:auto;
+}
+.topic_page .profile-icons li::before,
+.topic_page .profile-icons li::after,
+.topic_page .profile-icons a::before,
+.topic_page .profile-icons a::after{content:none;display:none}
+.topic_page .profile-icons a{
+  display:inline-block;padding:5px 12px;
+  border:1px dashed rgba(238,234,226,.3);border-radius:999px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--tp-muted);
+  background:none;text-indent:0;width:auto;height:auto;line-height:1.4;
+}
+.topic_page .profile-icons a:hover{color:var(--tp-acc);border-color:var(--tp-acc)}
+.topic_page .profile-icons .btn-delete a:hover{color:#E8664F;border-color:#E8664F}
+
+/* bouton j'aime */
+.topic_page .like_button{margin:0;float:none}
+.topic_page .like_button .rep-button{
+  background:var(--tp-acc);color:#111318;border:0;border-radius:999px;
+  padding:7px 16px;font:600 13px 'Bricolage Grotesque',sans-serif;
+  cursor:pointer;transition:filter .15s;
+}
+.topic_page .like_button .rep-button:hover{filter:brightness(1.1)}
+
+/* texte du message */
+.topic_page .post_message{
+  grid-area:message;
+  padding:26px 32px 30px;margin:0;
+  float:none;width:auto;background:none;
+  font-size:16px;line-height:1.75;color:#E6E1D6;
+  overflow-wrap:anywhere;
+}
+.topic_page .post_message a{color:var(--tp-acc);text-decoration:underline;text-underline-offset:3px}
+.topic_page .post_message img{max-width:100%;height:auto}
+.topic_page .signature_div{
+  margin-top:30px;padding-top:14px;
+  border-top:1px dashed rgba(238,234,226,.2);
+  font-size:13px;color:var(--tp-muted);line-height:1.5;
+}
+
+/* ---------- LA CARTE SYNK DU POSTEUR ---------- */
+.topic_page .post_profile{
+  grid-area:profile;
+  display:flex;flex-direction:column;
+  background:var(--tp-paper);color:#17181C;
+  float:none;width:auto;margin:0;padding:0;border:0;
+  position:relative;
+}
+.topic_page .post_profile::before{
+  content:"Carte SYNK";
+  display:block;padding:11px 18px;margin-bottom:6px;
+  background:var(--tp-acc);color:#111318;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.topic_page .post_profile > *{margin-left:20px;margin-right:20px}
+
+.topic_page .post_pseudo{
+  display:block;margin-top:16px;margin-bottom:2px;
+  font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.02em;
+  text-align:left;
+}
+.topic_page .post_pseudo a{color:#17181C}
+.topic_page .post_rank{
+  display:block;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:#6a665e;
+  text-align:left;
+}
+
+/* avatar façon photo scotchée */
+.topic_page .post_avatar{
+  position:relative;margin-top:22px;margin-bottom:6px;
+  text-align:center;
+}
+.topic_page .post_avatar::before{
+  content:"";position:absolute;top:-10px;left:50%;
+  width:70px;height:20px;margin-left:-35px;z-index:2;
+  background:rgba(183,166,232,.7);transform:rotate(-3deg);
+}
+.topic_page .post_avatar img{
+  display:block;width:100%;height:auto;max-height:340px;
+  object-fit:cover;border-radius:6px;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+
+/* statut : à quai / hors ligne */
+.topic_page .presence{
+  position:static;inset:auto;transform:none;float:none;
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  margin-top:16px;padding:4px 10px;
+  border:1px dashed #b9b2a2;border-radius:4px;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:#6a665e;
+  font-size:10px;background:none;width:auto;height:auto;
+}
+.topic_page .presence::before{
+  content:"";position:static;inset:auto;transform:none;
+  display:block;width:9px;height:9px;border-radius:50%;
+  background:#9a958a;box-shadow:none;
+}
+.topic_page .presence::after{content:"Hors ligne";position:static;inset:auto;background:none;border:0;width:auto;height:auto}
+.topic_page .presence.online{color:#17803f}
+.topic_page .presence.online::before{background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.25)}
+.topic_page .presence.online::after{content:"À quai"}
+
+/* champs de profil façon ticket de caisse */
+.topic_page .post_userinfo{margin-top:18px;font-size:13px}
+.topic_page .user_field{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:7px 0;border-bottom:2px dotted #b9b2a2;
+}
+.topic_page .field_label{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase;color:#6a665e;
+}
+.topic_page .field_content{font-weight:600;text-align:right;color:#17181C}
+.topic_page .field_content a{color:#17181C;text-decoration:underline}
+.topic_page .field_separator{display:none}
+.topic_page #list_awards{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+
+/* contact (MP, site…) */
+.topic_page .post_contact{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-top:18px;padding-bottom:6px;
+}
+.topic_page .post_contact a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:34px;padding:0 6px;border-radius:8px;background:#17181C;
+}
+.topic_page .post_contact img{height:20px;width:auto;display:block}
+
+/* code-barres en bas de la carte */
+.topic_page .post_profile::after{
+  content:"";display:block;flex:none;
+  height:26px;margin:auto 20px 20px;
+  background:repeating-linear-gradient(90deg,#17181C 0 2px,transparent 2px 5px,#17181C 5px 6px,transparent 6px 10px);
+  min-height:26px;
+}
+
+/* ---------- réponse rapide ---------- */
+.topic_page .quickreply{
+  margin-top:10px;padding:22px 26px;
+  background:var(--tp-card);border:1px solid var(--tp-line);border-radius:16px;
+}
+.topic_page .quickreply textarea,
+.topic_page .quickreply input[type=text]{
+  background:#0B0D12;color:#EEEAE2;
+  border:1px solid rgba(238,234,226,.2);border-radius:10px;padding:12px 14px;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:15px;
+}
+.topic_page .quickreply input[type=submit]{
+  background:var(--tp-acc);color:#111318;border:0;border-radius:999px;
+  padding:11px 24px;font:600 14px 'Bricolage Grotesque',sans-serif;cursor:pointer;
+}
+
+/* ---------- saut de forum + modération ---------- */
+.topic_page .topic_tools{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  margin-top:26px;font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--tp-muted);
+}
+.topic_page .topic_tools fieldset{border:0;margin:0;padding:0}
+.topic_page .topic_tools select{
+  background:#0B0D12;color:#EEEAE2;
+  border:1px solid rgba(238,234,226,.25);border-radius:999px;padding:7px 12px;
+}
+.topic_page .topic_tools .button2{
+  background:none;color:#EEEAE2;border:1px solid rgba(238,234,226,.35);
+  border-radius:999px;padding:7px 16px;cursor:pointer;
+}
+.topic_page .topic_tools .button2:hover{border-color:var(--tp-acc);color:var(--tp-acc)}
