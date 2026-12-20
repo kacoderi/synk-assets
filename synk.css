@@ -743,3 +743,58 @@ html body #main-content ul#privmsgs-menu > li input{
 }
 html body #main-content ul#privmsgs-menu > li:hover{border-color:#B7A6E8 !important}
 html body #main-content ul#privmsgs-menu > li:hover *{color:#B7A6E8 !important}
+/* menu des dossiers : on casse le float et on force la pleine largeur */
+html body #main-content ul#privmsgs-menu{
+  float:none !important;
+  clear:both !important;
+  position:static !important;
+  display:flex !important;
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  align-items:center;
+  box-sizing:border-box !important;
+}
+
+/* on force la suite à passer dessous */
+html body #main-content form[name="privmsg_list"]{
+  clear:both !important;
+  float:none !important;
+  width:100% !important;
+  display:block !important;
+}
+
+/* onglets : hauteur naturelle, texte sur une ligne */
+html body #main-content ul#privmsgs-menu > li{
+  float:none !important;
+  display:flex !important;
+  align-items:center;
+  height:auto !important;
+  min-height:0 !important;
+  line-height:1 !important;
+  white-space:nowrap;
+  text-align:left !important;
+  flex:0 0 auto;
+}
+html body #main-content ul#privmsgs-menu > li a{
+  display:block !important;
+  height:auto !important;
+  line-height:1 !important;
+  padding:13px 22px !important;
+  text-indent:0 !important;
+  white-space:nowrap;
+}
+
+/* barre du haut sur toute la largeur */
+html body #main-content .mp_head{
+  width:100% !important;
+  box-sizing:border-box;
+}
+
+/* « Sauter vers » : un peu d'air entre le texte et le select */
+html body #main-content form[name="jumpbox"]{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  margin-top:10px;
+}
+html body #main-content form[name="jumpbox"] select{min-width:220px}
