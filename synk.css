@@ -494,3 +494,177 @@ body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2:hover{b
 /* laisse la place au bouton Notifications (fixé en haut à droite) sur écrans moyens */
 .sb-gap{display:none}
 @media (max-width:1560px){.sb-gap{display:block;width:130px}}
+
+/* ============ MESSAGERIE (privmsg_body) ============ */
+
+/* Onglets des dossiers */
+#privmsgs-menu{
+  display:flex;flex-wrap:wrap;gap:10px;
+  list-style:none;margin:0 0 26px;padding:0;
+}
+#privmsgs-menu li{
+  margin:0;padding:0;background:none;border:0;
+}
+#privmsgs-menu li a{
+  display:inline-block;
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:#EEEAE2;text-decoration:none;
+  padding:11px 20px;
+  background:#171A22;
+  border:1px solid rgba(238,234,226,.18);
+  border-radius:999px;
+  transition:.2s;
+}
+#privmsgs-menu li a:hover{
+  border-color:#B7A6E8;color:#B7A6E8;
+}
+/* on cache les vieilles icônes Forumactif */
+#privmsgs-menu img{display:none !important}
+/* dossier actif : le lien courant est souvent le seul sans <a>, on le colore aussi */
+#privmsgs-menu li{
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* Barre du haut */
+.mp_head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+  margin:0 0 18px;
+}
+.mp_filter{
+  display:flex;align-items:center;gap:10px;
+}
+
+/* Bouton "Nouveau message privé" */
+a.newpm_button.buttons{
+  display:inline-block;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:600;font-size:15px;
+  color:#111318 !important;
+  background:#B7A6E8;
+  padding:12px 24px;
+  border-radius:999px;
+  text-decoration:none;
+  border:0;
+  transition:.2s;
+}
+a.newpm_button.buttons:hover{
+  background:#EDE7DA;
+  transform:translateY(-1px);
+}
+
+/* Select */
+.mp_filter select,
+.mp_head select{
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.06em;
+  color:#EEEAE2;
+  background:#171A22;
+  border:1px solid rgba(238,234,226,.18);
+  border-radius:999px;
+  padding:10px 18px;
+}
+
+/* Boutons Forumactif (bleus par défaut) */
+.mp_filter .button2,
+.mp_actions .button1,
+.mp_actions .button2{
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:#EEEAE2;
+  background:transparent;
+  border:1.5px solid rgba(238,234,226,.35);
+  border-radius:999px;
+  padding:11px 20px;
+  cursor:pointer;
+  transition:.2s;
+}
+.mp_filter .button2:hover,
+.mp_actions .button1:hover,
+.mp_actions .button2:hover{
+  background:#B7A6E8;border-color:#B7A6E8;color:#111318;
+}
+.mp_actions .mp_danger:hover{
+  background:#E8664F;border-color:#E8664F;color:#111318;
+}
+.mp_actions{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:20px 0 10px;
+}
+
+/* Conteneur de la liste */
+.mp_box{
+  background:#171A22;
+  border:1px solid rgba(238,234,226,.12);
+  border-radius:16px;
+  padding:8px 24px 0;
+  overflow:hidden;
+}
+
+/* Une ligne = un ticket */
+.mp_row{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 0;
+  border-bottom:1px dashed rgba(238,234,226,.2);
+}
+.mp_row:hover .topictitle{color:#B7A6E8}
+.mp_img{flex:none}
+.mp_img img{
+  display:block;width:34px;height:34px;object-fit:contain;
+  padding:6px;border-radius:50%;
+  background:#0E1014;
+  border:1.5px solid rgba(183,166,232,.55);
+}
+.mp_infos{flex:1;min-width:0}
+.mp_infos .topictitle{
+  display:block;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15;
+  color:#EEEAE2;text-decoration:none;
+}
+.mp_meta{
+  display:block;margin-top:5px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:#A39F98;
+}
+.mp_check{
+  flex:none;width:18px;height:18px;
+  accent-color:#B7A6E8;cursor:pointer;
+  float:none !important;
+}
+
+/* Boîte vide */
+.mp_empty{
+  text-align:center;
+  padding:56px 20px 48px;
+  font-size:18px;color:#CFCBC2;
+}
+.mp_empty_k{
+  display:block;margin-bottom:10px;
+  font-family:'DM Mono',monospace;font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:#B7A6E8;
+}
+
+/* Pied de la liste */
+.mp_foot{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;flex-wrap:wrap;
+  padding:14px 0;
+  border-top:1px solid rgba(238,234,226,.1);
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:#A39F98;
+}
+.mp_foot a{color:#B7A6E8;text-decoration:none}
+.mp_foot a:hover{color:#EDE7DA}
+.mp_selectall{margin-left:auto}
+
+/* Barre du bas */
+.mp_bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;
+}
