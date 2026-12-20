@@ -1146,3 +1146,51 @@ html body #main-content fieldset.posting-buttons input[name="post"]:hover{
 /* options (cases à cocher) */
 html body #main-content .panel label{color:#CFCBC2 !important}
 html body #main-content .panel input[type="checkbox"]{accent-color:#B7A6E8}
+/* éditeur : pleine largeur, smileys à droite */
+html body #main-content .message-edition{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:flex-start;
+  gap:18px;
+  width:100% !important;
+}
+html body #main-content #message-box{
+  order:1;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+}
+html body #main-content #smiley-box{
+  order:2;
+  flex:0 0 210px !important;
+  width:210px !important;
+  margin:0 !important;
+}
+
+/* le script de l'éditeur fixe une largeur en px : on la neutralise */
+html body #main-content .sceditor-container,
+html body #main-content #textarea_content{
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+}
+html body #main-content .sceditor-container{min-height:300px}
+
+/* intérieur de la boîte à smileys */
+html body #main-content #smileyContainer,
+html body #main-content #smiley-box > div{
+  background:transparent !important;
+  color:#17181C !important;
+}
+html body #main-content #smileyContainer a{color:#17181C !important}
+
+/* petit "+" pour ajouter un destinataire */
+html body #main-content #add_username{
+  background:#B7A6E8;
+  padding:6px;
+  border-radius:50%;
+  box-sizing:content-box;
+  width:14px;height:14px;
+  cursor:pointer;
+  vertical-align:middle;
+}
