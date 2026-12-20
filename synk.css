@@ -668,3 +668,34 @@ a.newpm_button.buttons:hover{
   display:flex;align-items:center;justify-content:space-between;
   margin-top:24px;
 }
+#privmsgs-menu li a:has(img){display:none !important}
+#privmsgs-menu li > img{display:none !important}
+
+.mp_page{
+  display:block !important;
+  float:none !important;
+  position:relative !important;
+  left:auto !important;
+  width:100% !important;
+  max-width:1240px !important;
+  box-sizing:border-box !important;
+  margin:0 auto !important;
+  padding:44px 40px 70px !important;
+}
+.mp_page > *{box-sizing:border-box}
+
+/* le bloc blanc (fond du menu) */
+html body .mp_page ul#privmsgs-menu{
+  background:none !important;height:auto !important;
+  width:auto !important;max-width:none !important;
+}
+.mp_page + input,
+.mp_page ~ input[type="submit"],
+input.button1,input.button2{
+  background:transparent !important;color:#EEEAE2 !important;
+  border:1.5px solid rgba(238,234,226,.35) !important;
+  border-radius:999px !important;
+  font-family:'DM Mono',monospace !important;font-size:12px !important;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:11px 20px !important;box-shadow:none !important;
+}
