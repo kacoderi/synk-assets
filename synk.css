@@ -1627,28 +1627,47 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 
 /* =========================================================
    VERSION COMPACTE DE LA CARTE PROFIL
-   Réglages rapides : --pf-banner (bannière), --pf-avatar-max (hauteur max de l'avatar)
+   Réglage rapide : --pf-banner (hauteur de la bannière)
    ========================================================= */
 .topic_page .post_profile{
-  --pf-banner:64px;
-  --pf-avatar-max:230px;
+  --pf-banner:52px;
   display:grid;grid-template-columns:auto 1fr;align-content:start;
-  padding-bottom:18px;
+  padding-bottom:16px;
 }
 .topic_page .post_profile > .post_banner{grid-column:1 / -1;grid-row:1}
-.topic_page .post_profile > .post_identity{grid-column:1 / -1;grid-row:2;margin-top:14px}
-.topic_page .post_profile > .post_avatar{grid-column:1 / -1;grid-row:3;justify-self:center;margin-top:12px}
-.topic_page .post_profile > .presence{grid-column:1;grid-row:4;justify-self:start;align-self:center;margin:14px 6px 0 22px;padding:6px 12px;font-size:11px}
-.topic_page .post_profile > .post_contact{grid-column:2;grid-row:4;justify-self:end;margin:14px 22px 0 6px;gap:6px}
-.topic_page .post_profile > .post_userinfo{grid-column:1 / -1;grid-row:5;margin-top:14px;padding:10px 0}
+.topic_page .post_profile > .post_identity{grid-column:1 / -1;grid-row:2;margin-top:12px}
+.topic_page .post_profile > .post_avatar{grid-column:1 / -1;grid-row:3;justify-self:center;margin-top:10px}
+.topic_page .post_profile > .presence{grid-column:1;grid-row:4;justify-self:start;align-self:center;margin:12px 6px 0 22px;padding:6px 12px;font-size:11px}
+.topic_page .post_profile > .post_contact{grid-column:2;grid-row:4;justify-self:end;margin:12px 22px 0 6px;gap:6px}
+.topic_page .post_profile > .post_userinfo{grid-column:1 / -1;grid-row:5;margin-top:12px;padding:8px 0}
 
-.topic_page .post_pseudo{font-size:26px}
+.topic_page .post_pseudo{font-size:24px}
 .topic_page .post_rank{margin-top:4px;font-size:11px}
-.topic_page .post_avatar img{max-height:var(--pf-avatar-max)}
 .topic_page .field_content{font-size:15px}
-.topic_page .post_contact a{min-width:36px;height:36px;padding:0 10px;border-radius:10px}
+.topic_page .post_contact a{min-width:34px;height:34px;padding:0 10px;border-radius:10px}
 .topic_page .post_profile::before{width:72px;height:72px}
 .topic_page .post_profile::after{right:18px;bottom:22px;font-size:22px}
+
+
+/* ---------- LE VERRE PREND LES COULEURS DE L'AVATAR ---------- */
+/* fond : l'avatar flouté et saturé (lavande très léger seulement s'il n'y a pas d'avatar) */
+.topic_page .post_glow{
+  background:radial-gradient(circle at 25% 12%,rgba(183,166,232,.16),transparent 60%),#12151C;
+}
+.topic_page .post_glow img{opacity:.92;filter:blur(40px) saturate(1.9)}
+/* reflet de verre + voile sombre pour garder le texte lisible
+   (si l'avatar est très clair, augmente les .50 / .28 ; s'il est très sombre, baisse-les) */
+.topic_page .post_glow::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.14),transparent 42%),
+    linear-gradient(180deg,rgba(12,14,20,.28),rgba(12,14,20,.50));
+}
+/* les accents du cadre deviennent neutres : les couleurs viennent de l'avatar */
+.topic_page .post_profile::before{background:rgba(255,255,255,.16)}
+.topic_page .post_banner::after{color:#EEEAE2;opacity:.8}
+.topic_page .post_contact a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.topic_page .post_contact a:hover{background:rgba(255,255,255,.22)}
 
 /* ---------- réponse rapide ---------- */
 .topic_page .quickreply{
