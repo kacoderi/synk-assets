@@ -1369,6 +1369,7 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
   display:grid;
   grid-template-columns:304px minmax(0,1fr);
   grid-template-areas:"profile details" "profile message";
+  grid-template-rows:auto 1fr;       /* le bandeau garde sa hauteur, le texte prend le reste */
   column-gap:20px;row-gap:16px;      /* <-- l'espace entre profil et message */
   align-items:stretch;
   position:relative;overflow:visible;
