@@ -1538,7 +1538,10 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 }
 
 /* avatar avec cadre à coins */
-.topic_page .post_avatar{position:relative;margin-top:18px;margin-bottom:0;padding:0;float:none;width:auto;height:auto}
+.topic_page .post_avatar{
+  position:relative;margin-top:18px;margin-bottom:0;padding:0;float:none;
+  width:fit-content;max-width:100%;height:auto;
+}
 .topic_page .post_avatar::before{
   content:"";position:absolute;inset:12px;z-index:2;pointer-events:none;opacity:.75;
   background:
@@ -1552,11 +1555,13 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
     linear-gradient(#EEEAE2,#EEEAE2) bottom right/1.5px 14px no-repeat;
 }
 .topic_page .post_avatar img{
-  display:block;width:100%;height:auto;max-width:100%;max-height:none;
-  aspect-ratio:var(--pf-avatar-ratio);object-fit:cover;
+  display:block;width:auto;height:auto;max-width:100%;max-height:none;
+  aspect-ratio:auto;object-fit:contain;
   border-radius:18px;border:1px solid rgba(255,255,255,.2);
   box-shadow:0 12px 26px rgba(0,0,0,.35);
 }
+
+.topic_page .post_profile > .post_avatar{margin-left:auto;margin-right:auto}
 
 /* statut */
 .topic_page .presence{
