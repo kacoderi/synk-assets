@@ -1670,6 +1670,10 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 .topic_page .post_contact a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
 .topic_page .post_contact a:hover{background:rgba(255,255,255,.22)}
 
+/* si l'image de l'avatar ne charge pas : on n'affiche pas son texte alternatif dans la bannière et la lueur */
+.topic_page .post_banner img,
+.topic_page .post_glow img{font-size:0;color:transparent}
+
 /* ---------- réponse rapide ---------- */
 .topic_page .quickreply{
   margin-top:10px;padding:22px 26px;
