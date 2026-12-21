@@ -1367,7 +1367,7 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 /* ---------- LE MESSAGE : profil en verre (gauche) | date + texte (droite) ---------- */
 .topic_page .post{
   display:grid;
-  grid-template-columns:304px minmax(0,1fr);
+  grid-template-columns:272px minmax(0,1fr);
   grid-template-areas:"profile details" "profile message";
   grid-template-rows:auto 1fr;       /* le bandeau garde sa hauteur, le texte prend le reste */
   column-gap:20px;row-gap:16px;      /* <-- l'espace entre profil et message */
@@ -1478,7 +1478,7 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);
 }
-.topic_page .post_profile > *:not(.post_banner):not(.post_glow){margin-left:22px;margin-right:22px}
+.topic_page .post_profile > *:not(.post_banner):not(.post_glow):not(.presence):not(.post_contact){margin-left:22px;margin-right:22px}
 .topic_page .post_profile > *:not(.post_glow){position:relative;z-index:1}
 
 /* décor : coin lavande + étoile */
@@ -1624,6 +1624,31 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 }
 .topic_page .post_contact a:hover{background:rgba(183,166,232,.42)}
 .topic_page .post_contact img{height:18px;width:auto;display:block}
+
+/* =========================================================
+   VERSION COMPACTE DE LA CARTE PROFIL
+   Réglages rapides : --pf-banner (bannière), --pf-avatar-max (hauteur max de l'avatar)
+   ========================================================= */
+.topic_page .post_profile{
+  --pf-banner:64px;
+  --pf-avatar-max:230px;
+  display:grid;grid-template-columns:auto 1fr;align-content:start;
+  padding-bottom:18px;
+}
+.topic_page .post_profile > .post_banner{grid-column:1 / -1;grid-row:1}
+.topic_page .post_profile > .post_identity{grid-column:1 / -1;grid-row:2;margin-top:14px}
+.topic_page .post_profile > .post_avatar{grid-column:1 / -1;grid-row:3;justify-self:center;margin-top:12px}
+.topic_page .post_profile > .presence{grid-column:1;grid-row:4;justify-self:start;align-self:center;margin:14px 6px 0 22px;padding:6px 12px;font-size:11px}
+.topic_page .post_profile > .post_contact{grid-column:2;grid-row:4;justify-self:end;margin:14px 22px 0 6px;gap:6px}
+.topic_page .post_profile > .post_userinfo{grid-column:1 / -1;grid-row:5;margin-top:14px;padding:10px 0}
+
+.topic_page .post_pseudo{font-size:26px}
+.topic_page .post_rank{margin-top:4px;font-size:11px}
+.topic_page .post_avatar img{max-height:var(--pf-avatar-max)}
+.topic_page .field_content{font-size:15px}
+.topic_page .post_contact a{min-width:36px;height:36px;padding:0 10px;border-radius:10px}
+.topic_page .post_profile::before{width:72px;height:72px}
+.topic_page .post_profile::after{right:18px;bottom:22px;font-size:22px}
 
 /* ---------- réponse rapide ---------- */
 .topic_page .quickreply{
