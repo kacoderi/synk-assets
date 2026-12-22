@@ -1706,3 +1706,34 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
   border-radius:999px;padding:7px 16px;cursor:pointer;
 }
 .topic_page .topic_tools .button2:hover{border-color:var(--tp-acc);color:var(--tp-acc)}
+
+/* ===== SYNK · page d'un forum (liste des sujets) ===== */
+
+/* Recentrer tout le contenu */
+div:has(> #moderation_forum_tools){max-width:1240px;margin:0 auto!important;padding:24px 24px 60px!important;box-sizing:border-box}
+
+/* Textes gris illisibles */
+.page-title,a.topictitle{color:#EEEAE2!important}
+.navigation_chain,.navigation_chain a,div:has(> #moderation_forum_tools) .links_bar .right a{color:#A39F98!important}
+div:has(> #moderation_forum_tools) a:not(.buttons):hover{color:#B7A6E8!important}
+
+/* Pseudos et liens (fin du bleu foncé) */
+.topic-author a,.topicslist-lastpost a,#users_here a{color:#B7A6E8!important}
+.topic-author a *,.topicslist-lastpost a *,#users_here a *{color:inherit!important}
+
+/* Barres de boutons et bannière */
+div:has(> #moderation_forum_tools) .links_bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0}
+div:has(> #moderation_forum_tools) .container{width:100%;margin:0;padding:0}
+
+/* Lignes de sujets */
+.topicslist_row{background:#171A22!important;border:1px solid rgba(238,234,226,.1)!important;border-radius:14px;margin:12px 0;padding:14px 20px!important;box-sizing:border-box}
+.topicslist_row:hover{border-color:#B7A6E8!important}
+a.topictitle{font-family:'Bricolage Grotesque',sans-serif;font-size:19px!important;font-weight:800}
+.topic-author,.topicslist-stats,.topicslist-lastpost{color:#A39F98!important;font-size:12px}
+.topicslist-stats{line-height:1.8}
+
+/* Bouton « Trier les sujets » */
+#sort-topics{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#sort-btn{display:inline-block;background:transparent!important;color:#EEEAE2!important;border:1px solid rgba(238,234,226,.3)!important;border-radius:999px;padding:10px 20px;cursor:pointer}
+#sort-btn:hover{border-color:#B7A6E8!important}
+#sort-topics .sort-form{background:#171A22!important;color:#EEEAE2!important;border:1px solid #B7A6E8;border-radius:14px}
