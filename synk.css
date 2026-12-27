@@ -385,7 +385,7 @@ body:has(form[name=form_login]) .panel:has(a[href="/register"]) .button2:hover{b
 /* haut : 3 colonnes */
 .sk-top{display:grid;grid-template-columns:350px 1fr 360px;min-height:400px}
 .sk-photo{position:relative;padding:28px;
-  background:linear-gradient(170deg,rgba(43,39,69,.55),rgba(18,19,27,.9)),url('REMPLACE_PAR_TON_IMAGE.jpg') center/cover}
+  background:linear-gradient(170deg,rgba(43,39,69,.55),rgba(18,19,27,.9)),url('https://i.ibb.co/gMymwH9X/winter-seoul.png') center/cover}
 .sk-logo{margin:0;font-size:72px;line-height:1;font-weight:800}
 .sk-hangul{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:22px;color:var(--lav)}
 .sk-ctx{padding:30px;display:flex;flex-direction:column;gap:18px}
