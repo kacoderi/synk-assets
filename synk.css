@@ -1788,3 +1788,38 @@ html body .s2 .ch h3 *{
   border: 0 !important;
   text-decoration: none !important;
 }
+.sk-photo { position: relative; overflow: hidden; }
+
+.sk-neige {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.8) 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 2px);
+  background-size: 130px 160px, 90px 110px, 60px 80px;
+  background-position: 0 0, 30px 40px, 10px 20px;
+  animation: sk-neige 14s linear infinite;
+}
+@keyframes sk-neige {
+  to { background-position: 0 320px, 30px 370px, 10px 260px; }
+}
+
+.sk-plaque {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  padding: 16px 18px; border-radius: 12px; text-align: center;
+  background: #EDE7DA; color: #17181C;
+}
+.sk-plaque b { display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 38px; line-height: 1.3; }
+.sk-plaque .sk-mono { display: block; font-size: 10px; color: #6a665e; }
+
+.sk-rail {
+  display: block; position: relative; height: 6px; margin-top: 14px;
+  border-radius: 3px; background: #B7A6E8;
+}
+.sk-rail::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 10px; height: 10px; margin: -9px 0 0 -9px; border-radius: 50%;
+  background: #EDE7DA; border: 4px solid #B7A6E8;
+}
+
+@media (prefers-reduced-motion: reduce) { .sk-neige { animation: none; } }
