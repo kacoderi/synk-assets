@@ -1758,3 +1758,33 @@ a.topictitle{font-family:'Bricolage Grotesque',sans-serif;font-size:19px!importa
 #page-footer {
   background: transparent !important;
 }
+/* ===== Image visible sur tout le forum ===== */
+html body #wrap,
+html body #page-body,
+html body #main-content,
+html body #content-container,
+html body #page-header,
+html body .s2{
+  background: transparent !important;
+}
+
+/* connexion et inscription */
+html body:has(#ucp),
+html body:has(#form_confirm),
+html body:has(form[name=form_login]){
+  background: transparent !important;
+}
+
+/* barre de navigation légèrement translucide */
+.sb-top{ background: rgba(7,8,11,.65); }
+
+/* titres gris → crème, sans soulignement */
+html body .category .line_t,
+html body .category .line_t *,
+html body .s2 h2,
+html body .s2 .ch h3,
+html body .s2 .ch h3 *{
+  color: #EEEAE2 !important;
+  border: 0 !important;
+  text-decoration: none !important;
+}
