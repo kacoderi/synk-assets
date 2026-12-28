@@ -15,11 +15,6 @@ body::before {
   filter: grayscale(1);
   opacity: .25;
 }
-/* Laisser voir l'image de fond */
-.s2,
-#page-footer {
-  background: transparent !important;
-}
 /* ===== Barre latérale SYNK : plaque de station ===== */
 .sidebar{
   position:fixed !important;
@@ -1758,3 +1753,8 @@ a.topictitle{font-family:'Bricolage Grotesque',sans-serif;font-size:19px!importa
 #sort-btn{display:inline-block;background:transparent!important;color:#EEEAE2!important;border:1px solid rgba(238,234,226,.3)!important;border-radius:999px;padding:10px 20px;cursor:pointer}
 #sort-btn:hover{border-color:#B7A6E8!important}
 #sort-topics .sort-form{background:#171A22!important;color:#EEEAE2!important;border:1px solid #B7A6E8;border-radius:14px}
+/* Laisser voir l'image de fond */
+.s2,
+#page-footer {
+  background: transparent !important;
+}
