@@ -15,6 +15,11 @@ body::before {
   filter: grayscale(1);
   opacity: .25;
 }
+/* Laisser voir l'image de fond */
+.s2,
+#page-footer {
+  background: transparent !important;
+}
 /* ===== Barre latérale SYNK : plaque de station ===== */
 .sidebar{
   position:fixed !important;
