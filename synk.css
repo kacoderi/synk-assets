@@ -1823,3 +1823,61 @@ html body .s2 .ch h3 *{
 }
 
 @media (prefers-reduced-motion: reduce) { .sk-neige { animation: none; } }
+
+
+
+/* ================================================================
+   SYNK · SORAE CAMPUS MAP — ajout isolé pour la ligne 4 uniquement
+   À coller tout en bas de la feuille CSS existante.
+   Aucun style global ni aucune autre ligne n'est modifié.
+   ================================================================ */
+.s2 #l4 .sorae-map-shell{position:relative;margin-top:8px}
+.s2 #l4 .sorae-campus-map{position:relative;isolation:isolate;aspect-ratio:1160/760;height:auto;min-height:0;overflow:hidden;border:1px solid rgba(133,174,151,.28);border-radius:8px;background:#111a1b;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+.s2 #l4 .sorae-campus-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s2 #l4 .campus-card{position:absolute;z-index:4;display:block;width:228px;max-width:24%;padding:13px 15px 12px;color:#e9eee7;text-decoration:none;background:linear-gradient(145deg,rgba(18,31,33,.96),rgba(10,19,23,.94));border:1px solid rgba(76,192,236,.68);border-left:4px solid #4cc0ec;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.s2 #l4 .campus-card:hover{transform:translateY(-4px);border-color:#d6f5ff;background:linear-gradient(145deg,rgba(24,43,47,.98),rgba(10,19,23,.97));color:#fff}
+.s2 #l4 .campus-card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.s2 #l4 .campus-card-top i{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:none;border:1px solid #4cc0ec;border-radius:50%;font-family:'DM Mono',monospace;font-size:10px;font-style:normal;color:#4cc0ec}
+.s2 #l4 .campus-card-top small{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.13em;color:#9eb8b6}
+.s2 #l4 .campus-card>b{display:block;font-size:19px;line-height:1.08;letter-spacing:-.025em;font-weight:800;color:#f1eee5}
+.s2 #l4 .campus-card>em{display:block;margin-top:5px;font-size:11px;line-height:1.35;font-style:normal;color:#aab8b2}
+.s2 #l4 .campus-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(220,237,226,.15)}
+.s2 #l4 .campus-card-bottom small{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.03em;color:#aab8b2}
+.s2 #l4 .campus-card-bottom strong{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#4cc0ec;white-space:nowrap}
+.s2 #l4 .campus-card-bottom strong i{font-style:normal;font-size:13px;margin-left:3px}
+.s2 #l4 .campus-main{width:260px;max-width:27%;padding:15px 17px 13px;border-left-width:5px}
+.s2 #l4 .campus-main>b{font-size:21px}
+.s2 #l4 .campus-map-stamp{position:absolute;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:9px;padding:8px 11px;background:rgba(9,17,20,.82);border:1px solid rgba(183,166,232,.55);color:#e7e1f3}
+.s2 #l4 .campus-map-stamp span{font-size:20px;font-weight:800;letter-spacing:.04em}
+.s2 #l4 .campus-map-stamp small{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.12em;color:#b9b0cf}
+.s2 #l4 .campus-map-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 3px 0;color:#9ca9a2;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em}
+.s2 #l4 .campus-map-caption span{display:flex;align-items:center;gap:8px}
+.s2 #l4 .campus-map-caption i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fc7b8;box-shadow:0 0 0 4px rgba(95,199,184,.13)}
+.s2 #l4 .campus-map-caption b{font-weight:400;color:#4cc0ec}
+@media(max-width:900px){
+ .s2 #l4 .sorae-campus-map{aspect-ratio:1/1.12;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:end;align-items:end;gap:9px;padding:14px}
+ .s2 #l4 .sorae-campus-art{object-fit:cover;object-position:center}
+ .s2 #l4 .campus-card,.s2 #l4 .campus-main{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;max-width:none;min-width:0;padding:10px 11px;background:rgba(10,19,23,.94);backdrop-filter:blur(5px)}
+ .s2 #l4 .campus-card>b{font-size:15px}
+ .s2 #l4 .campus-card>em{font-size:10px}
+ .s2 #l4 .campus-card-bottom{display:block;margin-top:8px;padding-top:7px}
+ .s2 #l4 .campus-card-bottom small{display:block;font-size:8px}
+ .s2 #l4 .campus-card-bottom strong{display:none}
+ .s2 #l4 .campus-map-stamp{right:12px;top:12px;bottom:auto}
+}
+@media(max-width:480px){
+ .s2 #l4 .sorae-campus-map{aspect-ratio:1/1.42;gap:7px;padding:9px}
+ .s2 #l4 .campus-card-top{gap:6px;margin-bottom:6px}
+ .s2 #l4 .campus-card-top i{width:19px;height:19px;font-size:9px}
+ .s2 #l4 .campus-card-top small{font-size:7px;letter-spacing:.08em}
+ .s2 #l4 .campus-card>b{font-size:13px}
+ .s2 #l4 .campus-card>em{font-size:9px}
+ .s2 #l4 .campus-card-bottom small{font-size:7px}
+ .s2 #l4 .campus-map-stamp{padding:5px 7px}
+ .s2 #l4 .campus-map-stamp span{font-size:15px}
+ .s2 #l4 .campus-map-stamp small{font-size:7px}
+ .s2 #l4 .campus-map-caption{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.s2 #l4 .campus-card{transition:none}}
+
+
