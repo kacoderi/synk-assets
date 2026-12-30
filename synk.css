@@ -11,7 +11,7 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(90deg, rgba(15,16,20,.7), rgba(15,16,20,0) 65%),
-    url("https://i.ibb.co/1JrfsbS7/background-otr.png") center / cover no-repeat;
+    url("https://i.ibb.co/nMm0CFmM/OTR-BACKGROUND.png") center / cover no-repeat;
   filter: grayscale(1);
   opacity: .25;
 }
