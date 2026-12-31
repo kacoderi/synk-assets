@@ -1311,7 +1311,6 @@ html body #main-content:has(.message_profil) #privmsgs-menu{
 }
 /* =========================================================
    SYNK · PAGE D'UN SUJET (viewtopic_body)
-   À coller À LA FIN de ta feuille CSS (ou de ta page GitHub)
    ========================================================= */
 
 .topic_page{
@@ -1828,4 +1827,95 @@ html body .s2 .ch h3 *{
   font-family: 'Lora', serif !important;
   font-weight: 500 !important;
   letter-spacing: -0.01em !important;
+}
+/* ===== L'image s'arrête au Terminus ===== */
+html body #page-footer{
+  position: relative;
+  margin-top: 160px;
+  background: #0E1014 !important;
+}
+html body #page-footer::before{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 160px;
+  background: linear-gradient(transparent, #0E1014);
+  pointer-events: none;
+}
+/* ===== Motif du Terminus : bulles et étincelles ===== */
+html body #page-footer{
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='220'%3E%3Cg fill='none' stroke='%23B7A6E8' stroke-opacity='.3' stroke-width='1.5'%3E%3Ccircle cx='38' cy='46' r='14'/%3E%3Ccircle cx='60' cy='66' r='5'/%3E%3Ccircle cx='214' cy='138' r='9'/%3E%3Ccircle cx='122' cy='188' r='4'/%3E%3C/g%3E%3Cg fill='%23EDE7DA' fill-opacity='.25'%3E%3Cpath d='M168 30q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10z'/%3E%3Cpath d='M72 136q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6z'/%3E%3C/g%3E%3C/svg%3E") repeat center top, #0E1014 !important;
+}
+/* ===== HISTORIQUE DES MP ===== */
+
+/* titre */
+html body #main-content .wrapped h2{
+  font-family:'DM Mono',monospace !important;
+  font-size:12px !important;font-weight:400 !important;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:#B7A6E8 !important;
+  border:0 !important;background:none !important;
+  margin:36px 0 16px !important;padding:0 !important;
+}
+
+/* un message = un mini-ticket */
+html body #main-content .wrapped > .panel{
+  background:#171A22 !important;
+  border:1px solid rgba(238,234,226,.12) !important;
+  border-radius:14px !important;
+  opacity:1 !important;
+  padding:18px 22px !important;
+  margin:0 0 14px !important;
+  min-height:0 !important;
+}
+
+/* en-tête : avatar + pseudo + date */
+html body #main-content .wrapped > .panel > div:first-child{
+  display:flex !important;align-items:center;gap:14px;
+  padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px dashed rgba(238,234,226,.2);
+}
+html body #main-content .wrapped .mini_img{
+  float:none !important;flex:none;
+  width:52px !important;height:52px !important;
+  margin:0 !important;padding:0 !important;
+  border-radius:50%;overflow:hidden;
+  border:2px solid #B7A6E8;
+}
+html body #main-content .wrapped .mini_img a{display:block;width:100%;height:100%}
+html body #main-content .wrapped .mini_img img{
+  display:block;
+  width:100% !important;height:100% !important;
+  max-width:none !important;
+  object-fit:cover;margin:0 !important;
+}
+html body #main-content .wrapped span.author{
+  font-family:'DM Mono',monospace !important;
+  font-size:11px !important;letter-spacing:.08em;text-transform:uppercase;
+  color:#A39F98 !important;
+}
+html body #main-content .wrapped span.author a,
+html body #main-content .wrapped span.author *{
+  color:#EEEAE2 !important;
+  text-decoration:none;
+}
+html body #main-content .wrapped span.author a{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:18px;font-weight:800;text-transform:none;letter-spacing:-.01em;
+  margin-right:8px;
+}
+
+/* texte du message */
+html body #main-content .wrapped > .panel > .content{
+  font-size:15px !important;line-height:1.7 !important;
+  color:#EEEAE2 !important;
+  opacity:1 !important;
+  margin:0 !important;padding:0 !important;
+  min-height:0 !important;
+}
+html body #main-content .wrapped .content img{max-width:100%;height:auto}
+
+/* pseudos encore bleus dans l'en-tête du message ouvert */
+html body #main-content .message_infos > span *{
+  color:#B7A6E8 !important;
 }
