@@ -1919,3 +1919,13 @@ html body #main-content .wrapped .content img{max-width:100%;height:auto}
 html body #main-content .message_infos > span *{
   color:#B7A6E8 !important;
 }
+.category .forum.row .last_block{display:flex!important;align-items:center;gap:10px;grid-column:1/-1;width:100%;margin-top:12px;padding-top:10px;border-top:1px dashed currentColor;text-align:left}
+.category .forum.row .lastpostavatar{display:block!important;position:static!important;flex:0 0 38px;width:38px!important;height:38px!important;margin:0!important;padding:0!important;border-radius:50%;overflow:hidden}
+.category .forum.row .lastpostavatar:empty{display:none!important}
+.category .forum.row .lastpostavatar img{display:block;width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
+.category .forum.row .forum_lastpost{display:block!important;position:static!important;flex:1;min-width:0;width:auto!important;margin:0!important;padding:0!important;color:inherit;font:12px/1.5 'DM Mono',monospace;text-align:left!important}
+.category .forum.row .forum_lastpost a,.category .forum.row .forum_lastpost a span{color:inherit!important;font-family:'Bricolage Grotesque',sans-serif}
+.category .forum.row .forum_lastpost .lastpost_link{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;font-size:15px;font-weight:800}
+.category .forum.row .forum_lastpost a[href^="/u"]{font-size:13px;font-weight:700}
+.category .forum.row .forum_lastpost a[href^="/u"]::after{content:" →"}
+.category .forum.row .forum_lastpost img,.category .forum.row .forum_lastpost i{display:none}
